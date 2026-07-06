@@ -220,8 +220,9 @@ const koFormState = {
   pendingAdvance: null as (() => void) | null,
   onChange:       null as (() => void) | null
 }
+// Same TheSportsDB round codes as src/index.ts / KO_ROUND_SLOTS above.
 const KO_ROUND_LABELS: Record<string, string> = {
-  '32': 'ROUND OF 32', '16': 'ROUND OF 16', '8': 'QUARTER FINAL', '4': 'SEMI FINAL', '2': 'FINAL', '1': 'FINAL'
+  '32': 'ROUND OF 32', '16': 'ROUND OF 16', '125': 'QUARTER FINAL', '150': 'SEMI FINAL', '160': 'THIRD PLACE', '200': 'FINAL'
 }
 
 export function openKoForm(fixtureIds: number[], onChange: () => void) {
@@ -535,12 +536,14 @@ const MOBILE_KO_QF_Y = [139, 307]
 const MOBILE_KO_FINAL_Y = 181
 const MOBILE_KO_THIRD_Y = 265
 const MOBILE_KO_SF_Y = 223
+// TheSportsDB round codes for the final rounds are NOT powers of two:
+// Quarter=125, Semi=150, Final/3rd=200 (R32=32, R16=16 are numeric). See src/index.ts.
 const KO_ROUND_SLOTS = [
   { round: '32', count: 16 },
   { round: '16', count: 8 },
-  { round: '8', count: 4 },
-  { round: '4', count: 2 },
-  { round: '2', count: 2 }
+  { round: '125', count: 4 },
+  { round: '150', count: 2 },
+  { round: '200', count: 2 }
 ]
 
 // 'predicted' = submitted, 'available' = open to predict but not yet done, 'unavailable' = TBD/locked/played
