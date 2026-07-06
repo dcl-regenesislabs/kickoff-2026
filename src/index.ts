@@ -184,7 +184,9 @@ function buildKnockoutPanels() {
   addDouble('ROUND OF 16', 'MATCH 19-20', '16', 2,  Vector3.create(69.15, Y, 32.05), L, R)
 
   // ── QUARTER FINAL — LEFT (slot 0) ─────────────────────────────────────────
-  addDouble('QUARTER FINAL', 'MATCH 25-26', '8', 0, Vector3.create(76.15, Y, 48.05), L, R)
+  // TheSportsDB round codes for the final rounds are NOT powers of two:
+  // Quarter=125, Semi=150, 3rd=160, Final=200 (R32=32, R16=16 are numeric).
+  addDouble('QUARTER FINAL', 'MATCH 25-26', '125', 0, Vector3.create(76.15, Y, 48.05), L, R)
 
   // ── SEMI FINAL — center, back faces south (excluded: FINAL / 3RD) ─────────
   const FINAL_ROT       = Quaternion.fromEulerDegrees(0, 180, 0)
@@ -192,11 +194,11 @@ function buildKnockoutPanels() {
   const THIRD_PLACE_ROT = Quaternion.fromEulerDegrees(0, 0, 0)
   const FINAL_POS       = Vector3.create(86.46, Y, 55.10)
   const THIRD_PLACE_POS = Vector3.create(86.46, Y, 39.78)
-  addDouble('SEMI FINAL', 'MATCH 29-30', '4', 0, FINAL_POS, FINAL_ROT, FINAL_ROT_BACK)
-  addKnockoutPanel('FINAL / 3RD', 'MATCH 31-32', '2', 0, { position: THIRD_PLACE_POS, rotation: THIRD_PLACE_ROT, scale: S })
+  addDouble('SEMI FINAL', 'MATCH 29-30', '150', 0, FINAL_POS, FINAL_ROT, FINAL_ROT_BACK)
+  addKnockoutPanel('FINAL / 3RD', 'MATCH 31-32', '200', 0, { position: THIRD_PLACE_POS, rotation: THIRD_PLACE_ROT, scale: S })
 
   // ── QUARTER FINAL — RIGHT (slot 2) ────────────────────────────────────────
-  addDouble('QUARTER FINAL', 'MATCH 27-28', '8', 2, Vector3.create(96.76, Y, 47.22),  R, L)
+  addDouble('QUARTER FINAL', 'MATCH 27-28', '125', 2, Vector3.create(96.76, Y, 47.22),  R, L)
 
   // ── ROUND OF 16 — RIGHT (slots 4,6) ───────────────────────────────────────
   addDouble('ROUND OF 16', 'MATCH 21-22', '16', 4, Vector3.create(103.86, Y, 63.00), R, L)
