@@ -380,7 +380,7 @@ export function refreshAllPanels() { for (const r of panelRefreshers) r() }
 const KO_PLACEHOLDER = Color4.fromHexString('#2a2a4aff')
 
 export function addKnockoutPanel(
-  roundLabel: string, matchLabel: string, round: string, slot0: number, transform: TransformTypeWithOptionals
+  roundLabel: string, matchLabel: string, round: string | [string, string], slot0: number, transform: TransformTypeWithOptionals
 ) {
   const root = engine.addEntity()
   Transform.createOrReplace(root, transform)
@@ -511,11 +511,17 @@ export function addKnockoutPanel(
   })
 
   // ── Refresh ───────────────────────────────────────────────────────────────
+  // `round` is either a single round code (this panel's two rows are consecutive
+  // fixtures within that round, at slot0/slot0+1) or a tuple of two round codes
+  // (each row is the sole fixture of its own round — e.g. Final vs 3rd-place,
+  // which TheSportsDB reports as distinct round codes '200' and '160').
+  const fixturesForRound = (r: string) =>
+    koFixtures.filter(f => f.round === r).sort((a, b) => a.kickoff - b.kickoff || a.id - b.id)
+  const rowFixture = (i: number) =>
+    Array.isArray(round) ? fixturesForRound(round[i])[0] : fixturesForRound(round)[slot0 + i]
+
   const refresh = () => {
-    const inRound = round
-      ? koFixtures.filter(f => f.round === round).sort((a, b) => a.kickoff - b.kickoff || a.id - b.id)
-      : []
-    const panelFixtures = [inRound[slot0], inRound[slot0 + 1]].filter((f): f is typeof inRound[0] => !!f)
+    const panelFixtures = [rowFixture(0), rowFixture(1)].filter((f): f is NonNullable<typeof f> => !!f)
     const complete = panelFixtures.length > 0 && panelFixtures.every(
       fx => koPredictions.find(p => p.fixtureId === fx.id)?.submitted
     )
@@ -534,7 +540,7 @@ export function addKnockoutPanel(
 
     if (!complete) {
       incompleteRows.forEach((row, i) => {
-        const fx = inRound[slot0 + i]
+        const fx = rowFixture(i)
         const teams = TextShape.getMutable(row.teams)
         const status = TextShape.getMutable(row.status)
         if (!fx) {
@@ -600,10 +606,7 @@ export function addKnockoutPanel(
     { entity: clicker, opts: { button: InputAction.IA_POINTER, hoverText: `Open ${roundLabel}`, showHighlight: false } },
     () => {
       playClick()
-      const inRound = round
-        ? koFixtures.filter(f => f.round === round).sort((a, b) => a.kickoff - b.kickoff || a.id - b.id)
-        : []
-      const ids = [inRound[slot0]?.id, inRound[slot0 + 1]?.id].filter((x): x is number => x !== undefined)
+      const ids = [rowFixture(0)?.id, rowFixture(1)?.id].filter((x): x is number => x !== undefined)
       if (ids.length > 0) openKoForm(ids, () => refresh())
     }
   )

@@ -537,13 +537,14 @@ const MOBILE_KO_FINAL_Y = 181
 const MOBILE_KO_THIRD_Y = 265
 const MOBILE_KO_SF_Y = 223
 // TheSportsDB round codes for the final rounds are NOT powers of two:
-// Quarter=125, Semi=150, Final/3rd=200 (R32=32, R16=16 are numeric). See src/index.ts.
+// Quarter=125, Semi=150, Final=200, 3rd=160 (R32=32, R16=16 are numeric). See src/index.ts.
 const KO_ROUND_SLOTS = [
   { round: '32', count: 16 },
   { round: '16', count: 8 },
   { round: '125', count: 4 },
   { round: '150', count: 2 },
-  { round: '200', count: 2 }
+  { round: '200', count: 1 },
+  { round: '160', count: 1 }
 ]
 
 // 'predicted' = submitted, 'available' = open to predict but not yet done, 'unavailable' = TBD/locked/played
