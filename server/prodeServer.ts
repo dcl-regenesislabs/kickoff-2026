@@ -255,21 +255,30 @@ function syncKickoffPodiumFromLeaderboard() {
   }
 }
 
-// 3 step positions for a podium placed at `base` (TUNABLE — tweak to sit on the model's steps).
-function podiumSlots(base: Vector3): Vector3[] {
-  return [
-    Vector3.create(base.x + 0.5,      base.y + 2.60, base.z - 0.15),   // 1st
-    Vector3.create(base.x - 0.7, base.y + 1.90, base.z),   // 2nd
-    Vector3.create(base.x + 1.6, base.y + 1.55, base.z)    // 3rd
-  ]
-}
+// Podium step positions, taken directly from the groupstage_1/2/3, knockout_1/2/3
+// and overallchamp placeholder entities in main.composite (1st/2nd/3rd order).
+const GROUPSTAGE_PODIUM_POSITIONS: Vector3[] = [
+  Vector3.create(82.74998474121094, 2.549999523162842, 70.4000015258789),  // 1st
+  Vector3.create(81.55000305175781, 1.8500001907348633, 70.4000015258789), // 2nd
+  Vector3.create(83.8499984741211,  1.4500000953674316, 70.4000015258789) // 3rd
+]
+
+const KNOCKOUT_PODIUM_POSITIONS: Vector3[] = [
+  Vector3.create(91.449951171875,   2.549999523162842, 70.4000015258789),  // 1st
+  Vector3.create(90.34999084472656, 1.8500001907348633, 70.4000015258789), // 2nd
+  Vector3.create(92.64999389648438, 1.4500000953674316, 70.4000015258789) // 3rd
+]
+
+// Single slot: winner of group + knockout points combined.
+const OVERALL_CHAMP_POSITION: Vector3 = Vector3.create(87.2499771118164, 2.64999942779541, 67.9999771118164)
 
 function setupPodiums() {
   const ROT = Quaternion.fromEulerDegrees(0, 180, 0)
-  // Podium01 = kickoff (group) winners; Podium01_2 = knockout winners.
-  // syncBaseId spacing = 4 ids per slot (avatar + board + name + stats) × 3 slots = 12.
-  kickoffPodiumServer  = new PodiumAvatarsServer(podiumSlots(Vector3.create(82.2,  -0.1, 70.75)), ROT, ROT, 'kickoff',  5000)
-  const knockoutPodium = new PodiumAvatarsServer(podiumSlots(Vector3.create(89.5,  0, 70.75)), ROT, ROT, 'knockout', 5020)
+  // Podium01 = kickoff (group) winners; Podium01_2 = knockout winners; overall = combined total.
+  // syncBaseId spacing = 4 ids per slot (avatar + board + name + stats) × up to 3 slots = 12, 20 apart for headroom.
+  kickoffPodiumServer  = new PodiumAvatarsServer(GROUPSTAGE_PODIUM_POSITIONS, ROT, ROT, 'kickoff',  5000)
+  const knockoutPodium = new PodiumAvatarsServer(KNOCKOUT_PODIUM_POSITIONS, ROT, ROT, 'knockout', 5020)
+  const overallPodium  = new PodiumAvatarsServer([OVERALL_CHAMP_POSITION], ROT, ROT, 'overall', 5040)
 
   // Group-stage podium mirrors the same kickoff leaderboard shown on the TV.
   void (async () => {
@@ -293,7 +302,8 @@ function setupPodiums() {
       try {
         const w = await computeWinners()
         knockoutPodium.showWinners(w.ko)
-        console.log(`[Podium] knockout shown — #1: ${w.ko[0]?.name ?? '-'} | total #1: ${w.total[0]?.name ?? '-'}`)
+        overallPodium.showWinners(w.total.slice(0, 1))
+        console.log(`[Podium] knockout shown — #1: ${w.ko[0]?.name ?? '-'} | overall champ: ${w.total[0]?.name ?? '-'}`)
         shown = true
       } catch (e) {
         console.log('[Podium] failed:', e)
