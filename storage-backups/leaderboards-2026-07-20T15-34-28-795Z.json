@@ -1,0 +1,240 @@
+{
+  "generatedAt": "2026-07-20T15:34:28.793Z",
+  "worldName": "cheesycrab.dcl.eth",
+  "visitors": 27,
+  "predictors": 16,
+  "predictions": {
+    "group": 698,
+    "knockout": 101,
+    "total": 799
+  },
+  "group": [
+    {
+      "address": "0xe3a0856066cbea6ef5528af2f00eae255bd84eb7",
+      "name": "Turron",
+      "points": 147
+    },
+    {
+      "address": "0x6723dcb07f3ca735223cd1c0acfa62dd994a1bb4",
+      "name": "ToxicWaifu",
+      "points": 130
+    },
+    {
+      "address": "0x858343382132b9ab46c857a7d52fdbafc039f784",
+      "name": "Zino",
+      "points": 128
+    },
+    {
+      "address": "0xd8166f3e3cbbb70fb7ec78ad4238ec7a440c1ef4",
+      "name": "pepino",
+      "points": 124
+    },
+    {
+      "address": "0xbbdd969913cfbaf2a02c2e1a202f61e51f172ecb",
+      "name": "Seba iOS",
+      "points": 121
+    },
+    {
+      "address": "0xcbdc864eda5e25cd6feba6616b7adc1af71ff94e",
+      "name": "agusc",
+      "points": 121
+    },
+    {
+      "address": "0x511a22cdd2c4ee8357bb02df2578037ffe8a4d8d",
+      "name": "ginoct",
+      "points": 115
+    },
+    {
+      "address": "0x62bd11099260b3861c2da1418566c354e0cdfa65",
+      "name": "Giorgio",
+      "points": 111
+    },
+    {
+      "address": "0xbd9d7977b84892818ee258d90c8fa65f46a9edea",
+      "name": "Elzath",
+      "points": 101
+    },
+    {
+      "address": "0x63a899be68ee6b3d73991084928bb56ba0b00ee8",
+      "name": "EibrielAndroid",
+      "points": 68
+    },
+    {
+      "address": "0xc885017cbc2d8e0a4445df1fef8ec68377acf961",
+      "name": "MateoFromApplee",
+      "points": 9
+    },
+    {
+      "address": "0x049caba207a3cf9aba591a6ab21d7a1805921e2e",
+      "name": "AlmostLean",
+      "points": 3
+    },
+    {
+      "address": "0x070f99855d4a4544340ab461eae53922aec14a5d",
+      "name": "carrito",
+      "points": 0
+    },
+    {
+      "address": "0x07752012ea7475da9efd46371dbc2220b9f13b54",
+      "name": "SebaDL",
+      "points": 0
+    },
+    {
+      "address": "0x3aee16d4613468d5a9926e1a982f168e5370a469",
+      "name": "Ponter",
+      "points": 0
+    },
+    {
+      "address": "0x85fd3fbc46dd53c49927ea242efac0af8f88b311",
+      "name": "agusbevy",
+      "points": 0
+    },
+    {
+      "address": "0x932388351ff48caf0ee3f21561111cdff11ce66e",
+      "name": "iOSWaifu",
+      "points": 0
+    },
+    {
+      "address": "0x9cf65b66c88fc9136bb539528c434a6a0cf3b63a",
+      "name": "Blaze Galewind",
+      "points": 0
+    },
+    {
+      "address": "0xaf83dc0b9956e7c022e68c3321d6d1af5fc5bab1",
+      "name": "Seren Raveneye",
+      "points": 0
+    },
+    {
+      "address": "0xb8c4df381c6c305758f806c3aa71f37aabbcbd92",
+      "name": "boedo",
+      "points": 0
+    },
+    {
+      "address": "0xbabf140c3523ec751879b21f0f3fe8c80e8cc8a0",
+      "name": "Turroncitoto",
+      "points": 0
+    },
+    {
+      "address": "0xc502975b49398f9754afc4e9693cf0e1594f3275",
+      "name": "thecodingcave",
+      "points": 0
+    },
+    {
+      "address": "0xdab9c5e38bb438562f0f27a8030e120a839e3b40",
+      "name": "s8Vz2PupQFP7C",
+      "points": 0
+    },
+    {
+      "address": "0xe5a05cdebd8bd0eff00c98c37d493d464ced7667",
+      "name": "Bevy_User",
+      "points": 0
+    },
+    {
+      "address": "0xed93848fd4b0e22f651dd0d334658a1bdc0f7974",
+      "name": "Riven Raveneye",
+      "points": 0
+    },
+    {
+      "address": "0xf48461a6dfa712ff19c38aa18143f9aa80a0369a",
+      "name": "1JX2iGyJOBGbw",
+      "points": 0
+    },
+    {
+      "address": "0xf4e0277f006a1a00e2691ea4bdf1022ce4bb6fad",
+      "name": "ToxSam",
+      "points": 0
+    }
+  ],
+  "knockout": [
+    {
+      "address": "0xcbdc864eda5e25cd6feba6616b7adc1af71ff94e",
+      "name": "agusc",
+      "points": 54
+    },
+    {
+      "address": "0x6723dcb07f3ca735223cd1c0acfa62dd994a1bb4",
+      "name": "ToxicWaifu",
+      "points": 42
+    },
+    {
+      "address": "0x07752012ea7475da9efd46371dbc2220b9f13b54",
+      "name": "SebaDL",
+      "points": 29
+    },
+    {
+      "address": "0xe3a0856066cbea6ef5528af2f00eae255bd84eb7",
+      "name": "Turron",
+      "points": 29
+    },
+    {
+      "address": "0xc502975b49398f9754afc4e9693cf0e1594f3275",
+      "name": "thecodingcave",
+      "points": 24
+    },
+    {
+      "address": "0x932388351ff48caf0ee3f21561111cdff11ce66e",
+      "name": "iOSWaifu",
+      "points": 8
+    },
+    {
+      "address": "0x070f99855d4a4544340ab461eae53922aec14a5d",
+      "name": "carrito",
+      "points": 0
+    },
+    {
+      "address": "0x511a22cdd2c4ee8357bb02df2578037ffe8a4d8d",
+      "name": "ginoct",
+      "points": 0
+    },
+    {
+      "address": "0x62bd11099260b3861c2da1418566c354e0cdfa65",
+      "name": "Giorgio",
+      "points": 0
+    },
+    {
+      "address": "0x63a899be68ee6b3d73991084928bb56ba0b00ee8",
+      "name": "EibrielAndroid",
+      "points": 0
+    },
+    {
+      "address": "0x858343382132b9ab46c857a7d52fdbafc039f784",
+      "name": "Zino",
+      "points": 0
+    },
+    {
+      "address": "0x85fd3fbc46dd53c49927ea242efac0af8f88b311",
+      "name": "agusbevy",
+      "points": 0
+    },
+    {
+      "address": "0xb8c4df381c6c305758f806c3aa71f37aabbcbd92",
+      "name": "boedo",
+      "points": 0
+    },
+    {
+      "address": "0xbbdd969913cfbaf2a02c2e1a202f61e51f172ecb",
+      "name": "Seba iOS",
+      "points": 0
+    },
+    {
+      "address": "0xd8166f3e3cbbb70fb7ec78ad4238ec7a440c1ef4",
+      "name": "pepino",
+      "points": 0
+    },
+    {
+      "address": "0xdab9c5e38bb438562f0f27a8030e120a839e3b40",
+      "name": "s8Vz2PupQFP7C",
+      "points": 0
+    },
+    {
+      "address": "0xe5a05cdebd8bd0eff00c98c37d493d464ced7667",
+      "name": "Bevy_User",
+      "points": 0
+    },
+    {
+      "address": "0xf48461a6dfa712ff19c38aa18143f9aa80a0369a",
+      "name": "1JX2iGyJOBGbw",
+      "points": 0
+    }
+  ]
+}
