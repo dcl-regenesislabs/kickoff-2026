@@ -1,4 +1,4 @@
-import { Storage } from '@dcl/sdk/server/index.js'
+import { Storage } from './storageCache'
 import {
   room, STORAGE_KEY, RESULTS_KEY, PLAYER_PREFIX,
   KO_PREDICTIONS_KEY, KO_RESULTS_KEY, KO_FIXTURES_KEY, KO_PLAYER_PREFIX,
