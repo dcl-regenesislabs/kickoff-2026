@@ -6,7 +6,9 @@
     "start": "sdk-commands start",
     "deploy": "sdk-commands deploy",
     "build": "sdk-commands build",
-    "server-logs": "sdk-commands sdk-server-logs"
+    "server-logs": "sdk-commands sdk-server-logs",
+    "deploy:testing": "sdk-commands deploy --target-content https://worlds-content-server.decentraland.zone",
+    "deploy:production": "sdk-commands deploy --target-content https://worlds-content-server.decentraland.org"
   },
   "devDependencies": {
     "@dcl/js-runtime": "7.23.4-26106700711.commit-2afa13b",
