@@ -2,7 +2,8 @@
   "compilerOptions": {
     "allowJs": true,
     "strict": true,
-    "baseUrl": "."
+    "baseUrl": ".",
+    "skipLibCheck": true
   },
   "include": [
     "src/**/*.ts",

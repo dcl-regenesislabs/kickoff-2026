@@ -11,9 +11,9 @@
     "deploy:production": "sdk-commands deploy --target-content https://worlds-content-server.decentraland.org"
   },
   "devDependencies": {
-    "@dcl/js-runtime": "7.23.4-26106700711.commit-2afa13b",
-    "@dcl/sdk": "7.23.4-26106700711.commit-2afa13b",
-    "@dcl/sdk-commands": "7.23.4-26106700711.commit-2afa13b"
+    "@dcl/js-runtime": "https://sdk-team-cdn.decentraland.org/@dcl/js-sdk-toolchain/branch/chore/storage-service-usage-improvements/@dcl/js-runtime/dcl-js-runtime-7.24.6-30053227284.commit-1a44e31.tgz",
+    "@dcl/sdk": "https://sdk-team-cdn.decentraland.org/@dcl/js-sdk-toolchain/branch/chore/storage-service-usage-improvements/dcl-sdk-7.24.6-30053227284.commit-1a44e31.tgz",
+    "@dcl/sdk-commands": "https://sdk-team-cdn.decentraland.org/@dcl/js-sdk-toolchain/branch/chore/storage-service-usage-improvements/dcl-sdk-commands-7.24.6-30053227284.commit-1a44e31.tgz"
   },
   "engines": {
     "node": ">=16.0.0",
